@@ -31,13 +31,14 @@ def setup_logging(
     file_handler_exists = False
     for handler in root_logger.handlers:
         is_target_file_handler = (
-            isinstance(handler, logging.FileHandler) # Does the handler exist
-            and Path(getattr(handler, "baseFilename", "")).resolve() == log_file.resolve() # AND is it our one
+            isinstance(handler, logging.FileHandler)  # Does the handler exist
+            and Path(getattr(handler, "baseFilename", "")).resolve()
+            == log_file.resolve()  # AND is it our one
         )
         if is_target_file_handler:
             file_handler_exists = True
             break
-    if not file_handler_exists: # If it does not exist, create it
+    if not file_handler_exists:  # If it does not exist, create it
         file_handler = logging.FileHandler(log_file, mode="a")
         file_handler.setFormatter(formatter)
         root_logger.addHandler(file_handler)
